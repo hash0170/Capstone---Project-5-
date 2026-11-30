@@ -49,8 +49,8 @@ ollama pull llama3.2
 
 **3. Download the project:**
 ```
-git clone https://github.com/HassanOudah003/capstone-ai-agent.git
-cd capstone-ai-agent
+git clone https://github.com/hash0170/Capstone---Project-5-.git
+cd Capstone---Project-5-
 ```
 
 **4. Start the monitoring stack:**
