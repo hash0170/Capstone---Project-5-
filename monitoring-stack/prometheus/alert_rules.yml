@@ -1,0 +1,50 @@
+groups:
+  - name: capstone-alerts
+    rules:
+      - alert: ServiceDown
+        expr: probe_success == 0
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Service {{ $labels.instance }} is down"
+
+      - alert: HighResponseTime
+        expr: probe_duration_seconds{job="blackbox-http"} > 1
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Service {{ $labels.instance }} is slow"
+
+      - alert: HighCPU
+        expr: 100 - (avg(rate(node_cpu_seconds_total{mode="idle"}[1m])) * 100) > 80
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "CPU usage is above 80%"
+
+      - alert: DiskAlmostFull
+        expr: (1 - node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"}) * 100 > 90
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Disk is more than 90% full"
+
+      - alert: HighNetworkTraffic
+        expr: sum(rate(node_network_receive_bytes_total{device!="lo"}[1m])) > 50000000
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Incoming traffic is above 50 MB/s"
+
+      - alert: ExporterDown
+        expr: up == 0
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Prometheus cannot reach {{ $labels.job }}"

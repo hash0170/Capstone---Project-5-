@@ -1,0 +1,8 @@
+.:53 {
+    hosts {
+        10.0.0.10 intranet.lab
+        fallthrough
+    }
+    log
+    errors
+}
