@@ -1,0 +1,6 @@
+route:
+  receiver: agent
+  group_wait: 5s
+
+receivers:
+  - name: agent
